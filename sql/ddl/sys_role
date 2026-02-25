@@ -1,0 +1,14 @@
+CREATE TABLE sys_role (
+    role_code    VARCHAR(50)    PRIMARY KEY,
+    role_name    VARCHAR(100)   NOT NULL,
+    role_desc    VARCHAR(300),
+    is_active    SMALLINT       DEFAULT 1,
+    create_dt    DATE           DEFAULT CURRENT_DATE
+);
+
+COMMENT ON TABLE sys_role IS '系统角色表';
+COMMENT ON COLUMN sys_role.role_code IS '角色编码';
+COMMENT ON COLUMN sys_role.role_name IS '角色名称';
+COMMENT ON COLUMN sys_role.role_desc IS '角色描述';
+COMMENT ON COLUMN sys_role.is_active IS '是否启用';
+COMMENT ON COLUMN sys_role.create_dt IS '创建日期';

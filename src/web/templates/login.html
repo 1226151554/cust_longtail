@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>系统登录</title>
+
+    <!-- AdminLTE 核心样式 -->
+    <link rel="stylesheet" href="/static/css/adminlte.min.css">
+</head>
+
+<body class="hold-transition login-page">
+<div class="login-box">
+    <div class="login-logo">
+        <b>长尾客户</b>管理系统
+    </div>
+
+    <div class="card">
+        <div class="card-body login-card-body">
+            <p class="login-box-msg">请输入账号密码</p>
+
+            <form method="post" action="/login">
+                <div class="input-group mb-3">
+                    <input type="text" name="username" class="form-control" placeholder="用户名">
+                </div>
+
+                <div class="input-group mb-3">
+                    <input type="password" name="password" class="form-control" placeholder="密码">
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    登录
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- AdminLTE 核心 JS -->
+<script src="/static/js/adminlte.min.js"></script>
+</body>
+</html>

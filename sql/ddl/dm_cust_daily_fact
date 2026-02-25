@@ -1,0 +1,55 @@
+CREATE TABLE dm_cust_daily_fact (
+    accdate                 DATE            NOT NULL,
+    cust_no                 VARCHAR(16)     NOT NULL,
+
+    /* ---------- 客户属性 ---------- */
+    age                     INTEGER,
+
+    /* ---------- 交易行为 ---------- */
+    txn_cnt_day             INTEGER         DEFAULT 0,
+    txn_in_cnt_day          INTEGER         DEFAULT 0,
+    txn_out_cnt_day         INTEGER         DEFAULT 0,
+    txn_amt_in_day          NUMERIC(18,2)    DEFAULT 0,
+    txn_amt_out_day         NUMERIC(18,2)    DEFAULT 0,
+    txn_cnt_online_day      INTEGER         DEFAULT 0,
+    txn_cnt_offline_day     INTEGER         DEFAULT 0,
+
+    /* ---------- 资产快照（来自金融资产表） ---------- */
+    today_cap               NUMERIC(19,3),
+    dep_s_cny               NUMERIC(19,3),
+    dep_t_cny               NUMERIC(19,3),
+    fund_cny                NUMERIC(19,3),
+    rich_cny                NUMERIC(19,3),
+    loan_bal_cny            NUMERIC(19,3),
+
+    /* ---------- 客户关系 / 行为标识 ---------- */
+    mbank_login_flag        SMALLINT        DEFAULT 0,
+    has_loan_flag           SMALLINT        DEFAULT 0,
+
+    CONSTRAINT pk_dm_cust_daily_fact
+        PRIMARY KEY (accdate, cust_no)
+);
+
+COMMENT ON TABLE dm_cust_daily_fact IS '客户日粒度行为与资产事实表';
+
+COMMENT ON COLUMN dm_cust_daily_fact.accdate IS '业务日期';
+COMMENT ON COLUMN dm_cust_daily_fact.cust_no IS '客户号';
+COMMENT ON COLUMN dm_cust_daily_fact.age IS '客户年龄';
+
+COMMENT ON COLUMN dm_cust_daily_fact.txn_cnt_day IS '当日交易总笔数';
+COMMENT ON COLUMN dm_cust_daily_fact.txn_in_cnt_day IS '当日入账交易笔数';
+COMMENT ON COLUMN dm_cust_daily_fact.txn_out_cnt_day IS '当日出账交易笔数';
+COMMENT ON COLUMN dm_cust_daily_fact.txn_amt_in_day IS '当日入账交易金额';
+COMMENT ON COLUMN dm_cust_daily_fact.txn_amt_out_day IS '当日出账交易金额';
+COMMENT ON COLUMN dm_cust_daily_fact.txn_cnt_online_day IS '线上交易笔数';
+COMMENT ON COLUMN dm_cust_daily_fact.txn_cnt_offline_day IS '线下交易笔数';
+
+COMMENT ON COLUMN dm_cust_daily_fact.today_cap IS '当日金融资产总额';
+COMMENT ON COLUMN dm_cust_daily_fact.dep_s_cny IS '人民币活期存款余额';
+COMMENT ON COLUMN dm_cust_daily_fact.dep_t_cny IS '人民币定期存款余额';
+COMMENT ON COLUMN dm_cust_daily_fact.fund_cny IS '基金及理财余额';
+COMMENT ON COLUMN dm_cust_daily_fact.rich_cny IS '理财余额';
+COMMENT ON COLUMN dm_cust_daily_fact.loan_bal_cny IS '贷款余额';
+
+COMMENT ON COLUMN dm_cust_daily_fact.mbank_login_flag IS '是否登录手机银行';
+COMMENT ON COLUMN dm_cust_daily_fact.has_loan_flag IS '是否存在贷款';

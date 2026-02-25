@@ -1,0 +1,10 @@
+CREATE TABLE sys_role_permission (
+    role_code   VARCHAR(50)   NOT NULL,
+    perm_code   VARCHAR(100)  NOT NULL,
+    CONSTRAINT pk_sys_role_permission
+        PRIMARY KEY (role_code, perm_code)
+);
+
+COMMENT ON TABLE sys_role_permission IS '角色权限关联表';
+COMMENT ON COLUMN sys_role_permission.role_code IS '角色编码';
+COMMENT ON COLUMN sys_role_permission.perm_code IS '权限编码';

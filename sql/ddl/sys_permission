@@ -1,0 +1,12 @@
+CREATE TABLE sys_permission (
+    perm_code    VARCHAR(100)   PRIMARY KEY,
+    perm_name    VARCHAR(200)   NOT NULL,
+    perm_type    VARCHAR(50),
+    perm_desc    VARCHAR(500)
+);
+
+COMMENT ON TABLE sys_permission IS '系统权限表';
+COMMENT ON COLUMN sys_permission.perm_code IS '权限编码';
+COMMENT ON COLUMN sys_permission.perm_name IS '权限名称';
+COMMENT ON COLUMN sys_permission.perm_type IS '权限类型（page/action/api）';
+COMMENT ON COLUMN sys_permission.perm_desc IS '权限描述';

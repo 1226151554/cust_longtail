@@ -1,0 +1,14 @@
+CREATE TABLE dm_cust_tag (
+    cust_no      VARCHAR2(32) NOT NULL,
+    stat_date    DATE         NOT NULL,
+    tag_code     VARCHAR2(50) NOT NULL,
+    tag_value    VARCHAR2(100),
+    create_dt    DATE DEFAULT CURRENT_DATE,
+    CONSTRAINT pk_dm_cust_tag
+        PRIMARY KEY (cust_no, stat_date, tag_code)
+);
+COMMENT ON COLUMN dm_cust_tag.cust_no IS '客户号';
+COMMENT ON COLUMN dm_cust_tag.stat_date IS '标签生成日';
+COMMENT ON COLUMN dm_cust_tag.tag_code IS '标签编码';
+COMMENT ON COLUMN dm_cust_tag.tag_value IS '标签值';
+COMMENT ON COLUMN dm_cust_tag.create_dt IS '创建时间';

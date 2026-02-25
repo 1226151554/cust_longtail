@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Cust Longtail Platform{% endblock %}</title>
+
+    <!-- AdminLTE CSS -->
+    <link rel="stylesheet" href="/static/css/adminlte.min.css">
+
+    <!-- 可选：额外 CSS -->
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="hold-transition login-page">
+
+    {% block content %}{% endblock %}
+
+    <!-- AdminLTE JS -->
+    <script src="/static/js/adminlte.min.js"></script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

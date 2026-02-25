@@ -1,0 +1,1 @@
+docker run -d --name opengauss --privileged --ulimit core=-1 -e GS_PASSWORD=YourPassw0rd! -p 5432:5432 opengauss/opengauss

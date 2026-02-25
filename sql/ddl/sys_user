@@ -1,0 +1,26 @@
+CREATE TABLE sys_user (
+    user_id        SERIAL          PRIMARY KEY,
+    username       VARCHAR(50)     NOT NULL,
+    password_hash  VARCHAR(128)    NOT NULL,
+    user_name      VARCHAR(100),
+    role_code      VARCHAR(50)     NOT NULL,
+    org_no         VARCHAR(10),
+    is_active      SMALLINT        DEFAULT 1,
+    last_login_dt  TIMESTAMP,
+    create_dt      TIMESTAMP       DEFAULT CURRENT_TIMESTAMP,
+    update_dt      TIMESTAMP
+);
+
+COMMENT ON TABLE sys_user IS '系统用户表';
+COMMENT ON COLUMN sys_user.user_id IS '用户ID';
+COMMENT ON COLUMN sys_user.username IS '登录账号';
+COMMENT ON COLUMN sys_user.password_hash IS '密码哈希值';
+COMMENT ON COLUMN sys_user.user_name IS '用户姓名';
+COMMENT ON COLUMN sys_user.role_code IS '角色编码';
+COMMENT ON COLUMN sys_user.org_no IS '所属机构';
+COMMENT ON COLUMN sys_user.is_active IS '是否启用（1是，0否）';
+COMMENT ON COLUMN sys_user.last_login_dt IS '最后登录时间';
+COMMENT ON COLUMN sys_user.create_dt IS '创建时间';
+COMMENT ON COLUMN sys_user.update_dt IS '更新时间';
+
+CREATE UNIQUE INDEX uk_sys_user_username ON sys_user(username);
